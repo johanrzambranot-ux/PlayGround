@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>Verdant — RPG por turnos</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="game-shell">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Menú">☰</button>
+    <div class="location"><span class="dot"></span><span>VERDANT / NIVEL <b id="stageNum">01</b></span></div>
+    <div class="round">RONDA <b id="roundNum">1</b></div>
+  </header>
+
+  <section class="stage" id="stage">
+    <div class="sun"></div><div class="haze"></div>
+    <div class="mountains back"></div><div class="mountains front"></div>
+    <div class="ruins"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="mist"></div>
+
+    <div class="enemy-wrap">
+      <div class="enemy-label">
+        <span id="enemyName">GUARDIÁN MARCHITO</span>
+        <div class="enemy-health"><div id="enemyBar"></div></div>
+        <small id="enemyHp">62 / 62</small>
+      </div>
+      <div class="enemy" id="enemy">
+        <div class="horn horn-l"></div><div class="horn horn-r"></div>
+        <div class="head"><div class="eye e-l"></div><div class="eye e-r"></div></div>
+        <div class="body"><div class="chest"></div></div>
+        <div class="arm arm-l"><i></i></div><div class="arm arm-r"><i></i></div>
+        <div class="leg leg-l"></div><div class="leg leg-r"></div>
+      </div>
+      <div class="shadow"></div>
+    </div>
+
+    <div class="player-wrap">
+      <div class="player-shadow"></div>
+      <div class="player">
+        <div class="cape"></div><div class="player-head"><div class="hood"></div><div class="face"></div></div>
+        <div class="player-body"></div><div class="player-leg pl"></div><div class="player-leg pr"></div>
+        <div class="sword"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="command-panel">
+    <div class="hero-status">
+      <div class="portrait"><div class="mini-face"></div></div>
+      <div class="hero-info">
+        <div class="name-row"><strong>NYX</strong><span>LV. 5</span></div>
+        <div class="health-row"><div class="heart">♥</div><div class="health-track"><div id="playerBar"></div></div><b id="playerHp">48/48</b></div>
+      </div>
+      <div class="focus"><span>FOCO</span><b id="focusNum">3</b></div>
+    </div>
+
+    <div class="battle-log" id="battleLog">EL CAMINO SE ABRE ANTE TI.</div>
+
+    <div class="actions">
+      <button class="action" data-action="attack"><span class="action-icon">⚔</span><div><strong>ATACAR</strong><small>Daño: 8–12</small></div></button>
+      <button class="action skill" data-action="skill"><span class="action-icon">✦</span><div><strong>LÁMINA</strong><small>3 FOCO · Daño 18</small></div></button>
+      <button class="action" data-action="guard"><span class="action-icon">◆</span><div><strong>GUARDAR</strong><small>Reduce daño</small></div></button>
+      <button class="action potion" data-action="potion"><span class="action-icon">+</span><div><strong>PÓCIÓN</strong><small id="potionCount">2 restantes</small></div></button>
+    </div>
+  </section>
+</main>
+
+<div class="menu" id="menu"><div class="menu-card"><h2>VERDANT</h2><button id="resetBtn">Reiniciar combate</button><button id="closeMenu">Cerrar</button></div></div>
+<div class="overlay" id="overlay"><div class="overlay-card"><small id="overlayKicker">COMBATE</small><h1 id="overlayTitle">VICTORIA</h1><p id="overlayText"></p><button id="continueBtn">CONTINUAR</button></div></div>
+<script src="game.js"></script>
+</body>
+</html>
